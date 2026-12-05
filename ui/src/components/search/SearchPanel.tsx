@@ -23,6 +23,8 @@ export interface SearchPanelProps {
   onReverseChange: (v: boolean) => void
   onSubmit: () => void
   onArrowNav: (dir: 1 | -1) => void
+  /** 打开高级搜索向导 */
+  onOpenWizard: () => void
 }
 
 /** 各模式的输入提示文案（随模式切换） */
@@ -59,6 +61,7 @@ export default function SearchPanel({
   onReverseChange,
   onSubmit,
   onArrowNav,
+  onOpenWizard,
 }: SearchPanelProps) {
   const [histOpen, setHistOpen] = useState(false)
   const [hist, setHist] = useState<HistoryEntry[]>([])
@@ -148,7 +151,19 @@ export default function SearchPanel({
       </select>
 
       <span className="search-icon" aria-hidden="true">
-        🔍
+        {/* 内联 SVG：麒麟 webkit2gtk 没有 emoji 字体，🔍 会渲染成空白 */}
+        <svg viewBox="0 0 16 16" width="15" height="15">
+          <circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <line
+            x1="10.3"
+            y1="10.3"
+            x2="14"
+            y2="14"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+        </svg>
       </span>
 
       <div className="search-input-wrap">
@@ -197,6 +212,14 @@ export default function SearchPanel({
 
       <button className="btn primary" onClick={onSubmit} disabled={loading}>
         {loading ? '搜索中…' : '开始'}
+      </button>
+
+      <button
+        className="btn"
+        onClick={onOpenWizard}
+        title="不会写高级语法？用向导一步步选条件"
+      >
+        向导
       </button>
 
       <label className="reverse-toggle" title="反向结果：搜不含该关键词的文件">

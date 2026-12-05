@@ -129,9 +129,6 @@ export default function FilterRow({
     <div className="filter-row">
       <label className="filter-label">
         指定目录：
-        <span className="filter-icon" aria-hidden="true">
-          📁
-        </span>
         <select
           className="filter-select"
           value={dir ?? ALL}
@@ -148,9 +145,6 @@ export default function FilterRow({
 
       <label className="filter-label">
         指定类型：
-        <span className="filter-icon" aria-hidden="true">
-          📄
-        </span>
         <select
           className="filter-select"
           value={fileType ?? ALL}
@@ -173,9 +167,6 @@ export default function FilterRow({
 
       <label className="filter-label">
         时间：
-        <span className="filter-icon" aria-hidden="true">
-          🕐
-        </span>
         <select
           className="filter-select"
           value={timeRange}

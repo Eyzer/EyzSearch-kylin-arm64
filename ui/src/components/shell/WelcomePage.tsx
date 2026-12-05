@@ -5,7 +5,7 @@
  * 文案走 i18n t()（key 见 ui/src/i18n/zh-CN.ts welcome.*）。
  */
 import { useI18n } from '../../i18n'
-import { ABOUT } from '../../aboutText'
+import { ABOUT, AUTHOR_LINE } from '../../aboutText'
 import './shell.css'
 
 export interface WelcomePageProps {
@@ -68,7 +68,7 @@ export default function WelcomePage({ onOpenHomepage }: WelcomePageProps) {
           <dt>{ABOUT.creditTitle}</dt>
           <dd>{ABOUT.credit}</dd>
           <dt>{ABOUT.authorLabel}</dt>
-          <dd>{ABOUT.author}</dd>
+          <dd>{AUTHOR_LINE}</dd>
         </dl>
 
         <p className="welcome-dim">{ABOUT.copyright}</p>

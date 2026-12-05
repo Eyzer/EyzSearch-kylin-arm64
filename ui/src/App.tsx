@@ -30,6 +30,7 @@ import ThemeProvider from './components/shell/ThemeProvider'
 import WelcomePage from './components/shell/WelcomePage'
 import FilterRow, { timeRangeBounds } from './components/search/FilterRow'
 import SearchPanel from './components/search/SearchPanel'
+import AdvancedWizard from './components/search/AdvancedWizard'
 import IndexAdminDialog from './components/index/IndexAdminDialog'
 import PreviewPane from './components/preview/PreviewPane'
 import ResultList from './components/results/ResultList'
@@ -83,6 +84,7 @@ export default function App() {
   const [showAbout, setShowAbout] = useState(false)
   const [showWelcome, setShowWelcome] = useState(true)
   const [showBookmarks, setShowBookmarks] = useState(false)
+  const [showWizard, setShowWizard] = useState(false)
   const [navStack, setNavStack] = useState<Array<{ dir: string | null; fileType: string | null }>>([])
   const [navPos, setNavPos] = useState(-1)
 
@@ -783,6 +785,7 @@ export default function App() {
             onReverseChange={setReverse}
             onSubmit={onSubmitSearch}
             onArrowNav={onArrowNav}
+            onOpenWizard={() => setShowWizard(true)}
           />
           <FilterRow
             dir={dir}
@@ -878,6 +881,17 @@ export default function App() {
           }}
         />
         <BookmarkPanel open={showBookmarks} onClose={() => setShowBookmarks(false)} />
+        <AdvancedWizard
+          open={showWizard}
+          initialQuery={query}
+          onClose={() => setShowWizard(false)}
+          onApply={(q) => {
+            setShowWizard(false)
+            setMode('dsl')
+            setQuery(q)
+            setSubmitTick((t2) => t2 + 1)
+          }}
+        />
         <AboutDialog open={showAbout} onClose={() => setShowAbout(false)} />
         <ExternalSearchListener
           onSearch={(q, drive, ext) => {

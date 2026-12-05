@@ -369,8 +369,11 @@ pub fn tray_menu() -> SystemTray {
         .add_native_item(SystemTrayMenuItem::Separator)
         .add_item(quit);
 
-    // 托盘图标：内嵌 32x32 PNG（v1 的 SystemTray 不带默认图标，不设则托盘区不可见）
-    let icon = tauri::Icon::Raw(include_bytes!("../../icons/32x32.png").to_vec());
+    // 托盘图标：内嵌 64x64 PNG（v1 的 SystemTray 不带默认图标，不设则托盘区不可见）。
+    // 用 tray.png 而不是应用图标：托盘区实际只显示 22~24px，应用图标贴满画布、
+    // 还带像素字，缩下去糊成一团紫块。tray.png 留了 8% 透明边、去字、线条加粗，
+    // 64x64 交给 GTK 自己降采样比直接给 32x32 更锐。
+    let icon = tauri::Icon::Raw(include_bytes!("../../icons/tray.png").to_vec());
 
     SystemTray::new()
         .with_icon(icon)

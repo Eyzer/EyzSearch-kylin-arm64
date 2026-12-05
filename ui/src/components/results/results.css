@@ -85,7 +85,7 @@
   display: inline-block;
   min-width: 10px;
   margin-left: 2px;
-  font-size: 9px;
+  font-size: 10px;
 }
 .result-table thead th.th-hits {
   text-align: center;
@@ -179,7 +179,7 @@
   padding: 0 3px;
   border: 1px solid currentColor;
   border-radius: 2px;
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1;
   letter-spacing: 0.2px;
   color: var(--c-text-dim);
@@ -223,7 +223,7 @@
   border-radius: 8px;
   background: var(--c-accent);
   color: var(--c-bg);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 15px;
   text-align: center;
 }
@@ -335,7 +335,7 @@
   border: none;
   background: transparent;
   color: var(--c-text-dim);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   padding: 0 4px;
 }
@@ -423,7 +423,7 @@
   padding: 0 4px;
   border: 1px solid var(--c-border-strong);
   border-radius: 2px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--c-text-dim);
 }
 .history-query {
@@ -435,7 +435,7 @@
 .history-meta {
   flex: 0 0 auto;
   color: var(--c-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 .history-clear {
   display: block;
@@ -495,7 +495,7 @@
   background: transparent;
   color: var(--c-text-dim);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
 }
 .bookmark-close:hover {
   color: var(--c-text);
@@ -538,7 +538,7 @@
 }
 .bookmark-path {
   color: var(--c-text-dim);
-  font-size: 11px;
+  font-size: 12px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

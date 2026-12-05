@@ -14,6 +14,7 @@
 - **离线 OCR**：默认关闭，可在「设置 → 文档识别」开启，扫描件与图片转可检索文字
 - **增量索引**：重建时只处理新增与修改过的文件，未变文件走提取缓存
 - **高级语法**：`&` 与、`|` 或、`!` 非、`()` 分组、`""` 精确
+- **搜索向导**：不记语法也能组合多条件，向导实时拼出高级语句并回填搜索框
 
 - **全文检索**：分词（[jieba-rs](https://crates.io/crates/jieba-rs)）+ 全文索引
   （[tantivy](https://crates.io/crates/tantivy) / [rusqlite](https://crates.io/crates/rusqlite)），

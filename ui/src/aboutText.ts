@@ -36,3 +36,6 @@ export const ABOUT = {
   copyright: '© 2026 Eyzer',
   close: '关闭',
 } as const
+
+/** 作者行 */
+export const AUTHOR_LINE = ABOUT.author

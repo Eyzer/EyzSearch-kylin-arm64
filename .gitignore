@@ -38,3 +38,7 @@ ui/dist/
 *.log
 *.tmp
 nohup.out
+
+# 临时脚本与抓取产物
+_*.json
+_*.txt

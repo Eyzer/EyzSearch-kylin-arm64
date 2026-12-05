@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react'
 import * as shellApi from '../../api/shell'
 import { errMsg } from '../../util'
-import { ABOUT as TEXT, HOMEPAGE } from '../../aboutText'
+import { ABOUT as TEXT, HOMEPAGE, AUTHOR_LINE } from '../../aboutText'
 
 export interface AboutDialogProps {
   open: boolean
@@ -115,7 +115,7 @@ export default function AboutDialog({ open, onClose }: AboutDialogProps) {
             <dd>{TEXT.credit}</dd>
             <dt>{TEXT.authorLabel}</dt>
             <dd>
-              {TEXT.author}　
+              {AUTHOR_LINE}　
               <button type="button" className="about-link" onClick={() => void openHome()}>
                 {HOMEPAGE}
               </button>
